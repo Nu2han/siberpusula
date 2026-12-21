@@ -1,0 +1,6 @@
+.streamlit/secrets.toml
+data/
+*.db
+__pycache__/
+.venv/
+app_yedek*.py
