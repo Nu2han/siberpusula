@@ -5,3 +5,4 @@ scikit-learn==1.9.1
 joblib
 sqlalchemy>=2.0
 altair
+psycopg2-binary
