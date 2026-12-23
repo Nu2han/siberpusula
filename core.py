@@ -94,10 +94,10 @@ PROFILES = ["Öğrenci", "Çalışan (kamu / özel)", "Kendi işim / serbest mes
 
 PROFILE_TEXT = {
     "Öğrenci": {
-        "Facteur_8": "Derslerinizde veya projelerinizde uzmanlık gerektiren yazılımları (MATLAB, AutoCAD, SPSS, Photoshop vb.) ne sıklıkla kullanıyorsunuz?",
-        "Facteur_23": "Okulda, kulüplerde veya stajda rolünüz hangisine daha yakın?",
-        "Facteur_25": "Okulda, kulüplerde veya stajda gizli ya da önemli bilgilerle (kişisel veriler, sınav/proje dosyaları vb.) ne kadar ilgileniyorsunuz?",
-        "Facteur_26": "Okuduğunuz okul / üniversite kaç kişilik?",
+        "Facteur_8": "Derslerinizde, projelerinizde veya işinizde uzmanlık gerektiren yazılımları (MATLAB, AutoCAD, SPSS, Photoshop vb.) ne sıklıkla kullanıyorsunuz?",
+        "Facteur_23": "Okulda, kulüplerde, stajda veya işte rolünüz hangisine daha yakın?",
+        "Facteur_25": "Okulda, stajda, işte veya gönüllü çalışmalarda gizli ya da önemli bilgilerle (kişisel veriler, proje dosyaları, finans vb.) ne kadar ilgileniyorsunuz?",
+        "Facteur_26": "Okuduğunuz ya da çalıştığınız kurum (okul, üniversite, işyeri) kaç kişilik?",
     },
     "Çalışan (kamu / özel)": {
         "Facteur_8": "İşinizde uzmanlık gerektiren yazılımları (Photoshop, AutoCAD, SAP, muhasebe programları vb.) ne sıklıkla kullanıyorsunuz?",
@@ -135,7 +135,7 @@ def question_text(key: str, profile: str | None) -> str:
 DEMOGRAPHICS = {
     "Cinsiyet": ["Kadın", "Erkek", "Belirtmek istemiyorum"],
     "Yaş grubu": ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"],
-    "Eğitim düzeyi": ["İlkokul", "Ortaokul", "Lise", "Ön lisans", "Lisans", "Yüksek lisans", "Doktora", "Belirtmek istemiyorum"],
+    "Eğitim düzeyi": ["İlkokul / Ortaokul", "Lise", "Ön lisans", "Lisans", "Yüksek lisans", "Doktora", "Belirtmek istemiyorum"],
 }
 
 

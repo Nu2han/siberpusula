@@ -51,11 +51,13 @@ T_LABEL2FR = {k: {tr: fr for tr, fr in opts} for k, _, opts in TARGET_QUESTIONS}
 T_KEYS = [q[0] for q in TARGET_QUESTIONS]
 N_TOTAL = len(QUESTIONS) + len(TARGET_QUESTIONS)
 
-try:
-    engine = get_engine()
-    db_error = None
-except Exception as e:  # veritabanına ulaşılamasa da değerlendirme çalışmaya devam eder
-    engine, db_error = None, str(e)
+def connect_db():
+    """Veritabanına sadece gerektiğinde (kayıt veya Kayıtlar sekmesi) bağlanır; sayfa açılışını yavaşlatmaz.
+    Bağlanılamazsa (None, hata) döner; değerlendirme yine de çalışır."""
+    try:
+        return get_engine(), None
+    except Exception as e:
+        return None, str(e)
 
 
 def a_fr_high(value: str, prefixes: tuple) -> bool:
@@ -130,7 +132,8 @@ with tab_form:
         dcols = st.columns(len(DEMOGRAPHICS))
         for c, (name, opts) in zip(dcols, DEMOGRAPHICS.items()):
             c.selectbox(name, opts, index=None, placeholder="Seçiniz", key="demo_" + name)
-        st.caption("Bu alanlar isteğe bağlıdır ve risk skorunu etkilemez. Durum seçimi yalnızca iş/okul ile ilgili "
+        st.caption("Anket 18 yaş ve üzeri içindir. Eğitim düzeyi için mezun olduğunuz ya da şu an okuduğunuz düzeyi seçin. "
+                   "Bu alanlar isteğe bağlıdır ve risk skorunu etkilemez. Durum seçimi yalnızca iş/okul ile ilgili "
                    "soruların ifadesini size uygun hâle getirir.")
 
     # --- 02 · Anket maddeleri
@@ -203,6 +206,7 @@ with tab_form:
         if pending and st.session_state.get("last_saved") == signature:
             st.info("Bu yanıtlar zaten kaydedildi; aynı yanıtlar ikinci kez kaydedilmez.")
         elif pending and st.session_state.get("consent"):
+            engine, db_error = connect_db()
             if engine is None:
                 st.warning(f"Yanıtınız kaydedilemedi (veritabanı bağlantısı yok): {db_error}")
             else:
@@ -298,6 +302,7 @@ if tab_admin is not None:
         h1, h2 = st.columns([4, 1])
         h1.subheader("Toplanan yanıtlar")
         h2.button("Çıkış yap", width="stretch", on_click=admin_logout)
+        engine, db_error = connect_db()
         if engine is None:
             st.error(f"Veritabanına bağlanılamadı: {db_error}")
         else:
