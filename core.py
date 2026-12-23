@@ -135,7 +135,7 @@ def question_text(key: str, profile: str | None) -> str:
 DEMOGRAPHICS = {
     "Cinsiyet": ["Kadın", "Erkek", "Belirtmek istemiyorum"],
     "Yaş grubu": ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"],
-    "Eğitim düzeyi": ["İlkokul / Ortaokul", "Lise", "Ön lisans", "Lisans", "Yüksek lisans", "Doktora", "Belirtmek istemiyorum"],
+    "Eğitim düzeyi": ["Lise mezunu", "Ön lisans", "Lisans", "Yüksek lisans", "Doktora", "Belirtmek istemiyorum"],
 }
 
 
